@@ -113,7 +113,7 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
 
       .summary {
         font-size: 10.5pt;
-        line-height: 1.22;
+        line-height: 1.2;
         margin: 0 0 5pt;
       }
 
@@ -121,7 +121,7 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
         font-size: 20pt;
         font-weight: 400;
         color: var(--cv-blue);
-        margin: 6pt 0 4pt;
+        margin: 4pt 0 2pt;
       }
 
       .entry {
@@ -133,6 +133,22 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
         justify-content: space-between;
         align-items: baseline;
         gap: 12pt;
+      }
+
+      .promotion-head {
+        margin: 0 0 2pt;
+        color: var(--cv-blue);
+      }
+
+      .promotion-head .job-title {
+        font-size: 12pt;
+        font-weight: 700;
+      }
+
+      .promotion-head .date-line {
+        font-size: 10.5pt;
+        font-style: italic;
+        margin-left: 4pt;
       }
 
       .entry-head .job-title {
@@ -159,12 +175,12 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
 
       .entry .description {
         font-size: 10.5pt;
-        line-height: 1.22;
+        line-height: 1.2;
         margin: 0 0 3pt;
       }
 
       .bullets {
-        margin: 0 0 8pt;
+        margin: 0 0 6pt;
         padding: 0;
         list-style: none;
       }
@@ -173,7 +189,7 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
         position: relative;
         padding-left: 14pt;
         font-size: 10.5pt;
-        line-height: 1.22;
+        line-height: 1.2;
         margin-bottom: 1pt;
       }
 
@@ -246,22 +262,34 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
 
       <h2 class="section">{t('nav.experience')}</h2>
       {experiences.map((experience) => {
-        const durationMonths = monthsBetween(experience.startDate, experience.endDate);
-        const duration = formatDuration(durationMonths, lang as DurationLang);
+        // Promotions share the company header, description and a single tools line.
+        const technologies = [...new Set(experience.positions.flatMap((position) => position.technologies))];
         return (
           <div class="entry">
-            <div class="entry-head">
-              <h3 class="job-title">{experience.role[lang]}</h3>
-              <a class="company" href={experience.link} target="_blank">{experience.company}</a>
-            </div>
-            <p class="date-line">{experience.time[lang]} ({duration})</p>
-            <p class="description" set:html={experience.description[lang]} />
-            <ul class="bullets">
-              {experience.bulletPoints.map((bulletPoint) => (
-                <li set:html={bulletPoint[lang]} />
-              ))}
-            </ul>
-            <p class="tools"><span class="label">{t('cv.tools')}:</span> {experience.technologies.join(', ')}.</p>
+            {experience.positions.map((position, index) => {
+              const dates = `${position.time[lang]} (${formatDuration(monthsBetween(position.startDate, position.endDate), lang as DurationLang)})`;
+              return index === 0 ? (
+                <>
+                  <div class="entry-head">
+                    <h3 class="job-title">{position.role[lang]}</h3>
+                    <a class="company" href={experience.link} target="_blank">{experience.company}</a>
+                  </div>
+                  <p class="date-line">{dates}</p>
+                  <p class="description" set:html={experience.description[lang]} />
+                  <ul class="bullets">
+                    {position.bulletPoints.map((bulletPoint) => <li set:html={bulletPoint[lang]} />)}
+                  </ul>
+                </>
+              ) : (
+                <>
+                  <p class="promotion-head"><span class="job-title">{position.role[lang]}</span> <span class="date-line">{dates}</span></p>
+                  <ul class="bullets">
+                    {position.bulletPoints.map((bulletPoint) => <li set:html={bulletPoint[lang]} />)}
+                  </ul>
+                </>
+              );
+            })}
+            <p class="tools"><span class="label">{t('cv.tools')}:</span> {technologies.join(', ')}.</p>
           </div>
         );
       })}

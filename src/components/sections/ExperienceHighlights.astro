@@ -1,0 +1,21 @@
+---
+import { getLangFromUrl } from '../../i18n/utils';
+import TecnologiesList from "../TecnologiesList.astro";
+import type { Position } from "../../data/experiences";
+
+interface Props extends Pick<Position, 'bulletPoints' | 'technologies'> {}
+
+const lang = getLangFromUrl(Astro.url) as 'en' | 'es';
+const { bulletPoints, technologies } = Astro.props;
+---
+
+<ul class="list-disc list-inside mb-3 md:max-w-[80%] pl-3">
+  {bulletPoints.map((bulletPoint) => (
+    <li class="text-base font-normal marker:text-xl marker:mr-1 text-gray-600 dark:text-gray-300">
+      <span set:html={bulletPoint[lang]} class="-ml-2"></span>
+    </li>
+  ))}
+</ul>
+<div class="md:max-w-[80%]">
+  <TecnologiesList technologies={technologies} />
+</div>
