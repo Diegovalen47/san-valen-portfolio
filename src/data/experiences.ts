@@ -63,7 +63,7 @@ export const experiences: Experience[] = [
             es: "Participé en el proceso de contratación de nuevos desarrolladores, realizando varias entrevistas.",
           },
         ],
-        technologies: ["Systems Design", "Mentoring", "Kubernetes"],
+        technologies: ["Systems Design", "Mentoring", "Interviewing"],
       },
       {
         role: {
