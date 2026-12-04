@@ -1,0 +1,15 @@
+---
+import { getLangFromUrl } from '../../i18n/utils';
+import { formatDuration, monthsBetween, type DurationLang } from '../../utils/duration';
+
+interface Props {
+  startDate: string;
+  endDate?: string;
+}
+
+const lang = getLangFromUrl(Astro.url) as DurationLang;
+const { startDate, endDate } = Astro.props;
+const label = formatDuration(monthsBetween(startDate, endDate), lang);
+---
+
+{endDate ? label : <span data-duration-start={startDate} data-duration-lang={lang}>{label}</span>}

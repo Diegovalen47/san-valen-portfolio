@@ -1,16 +1,20 @@
 ---
-import LatestBadge from "./LatestBadge.astro";
-import { getLangFromUrl, useTranslations } from '../../i18n/utils';
-import type { languages } from '../../i18n/ui';
+import { getLangFromUrl } from '../../i18n/utils';
 import LinkIcon from "../icons/LinkIcon.astro";
-import TecnologiesList from "../TecnologiesList.astro";
-import { formatDuration, monthsBetween, type DurationLang } from "../../utils/duration";
+import ExperienceHighlights from "./ExperienceHighlights.astro";
+import ExperienceDuration from "./ExperienceDuration.astro";
+import { companyRange, type Experience } from "../../data/experiences";
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang as keyof typeof languages)
+interface Props extends Experience {}
 
-const { link, logo, role, company, time, startDate, endDate, description, bulletPoints, technologies } = Astro.props;
-const title = { en: `${role.en} - ${company}`, es: `${role.es} - ${company}` };
+const lang = getLangFromUrl(Astro.url) as 'en' | 'es';
+
+const experience = Astro.props;
+const { link, logo, company, description, positions } = experience;
+const hasPromotions = positions.length > 1;
+const [single] = positions;
+const range = companyRange(experience);
+const title = hasPromotions ? company : `${single.role[lang]} - ${company}`;
 ---
 
 <li class="mb-10 ms-10">
@@ -22,35 +26,39 @@ const title = { en: `${role.en} - ${company}`, es: `${role.es} - ${company}` };
   {link ? (
     <a href={link} target="_blank" class="mb-1 text-2xl font-semibold text-gray-900 dark:text-white flex flex-row gap-2 items-center">
       {logo && <img src={logo.src} alt="" width="28" height="28" class="w-7 h-7 rounded-md object-contain" loading="lazy" />}
-      <h3 set:html={title[lang]}></h3>
+      <h3 set:html={title}></h3>
       <div class="text-black dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm p-1.5 px-1 text-center inline-flex items-center gap-1 dark:border-blue-500 dark:focus:ring-blue-800 hover:bg-gray-300 dark:hover:bg-gray-700">
         <LinkIcon />
-        <span class="sr-only">Link to {title[lang]}</span>
+        <span class="sr-only">Link to {title}</span>
       </div>
     </a>
   ) : (
     <h3 class="mb-1 text-2xl font-semibold text-gray-900 dark:text-white flex flex-row gap-2 items-center">
       {logo && <img src={logo.src} alt="" width="28" height="28" class="w-7 h-7 rounded-md object-contain" loading="lazy" />}
-      {title[lang]}
+      {title}
     </h3>
   )}
   <time class="block mb-2 text-sm font-normal leading-none text-gray-500 dark:text-gray-400 italic">
-    {time[lang]}
-    {startDate && (
-      endDate
-        ? <>({formatDuration(monthsBetween(startDate, endDate), lang as DurationLang)})</>
-        : <>(<span data-duration-start={startDate} data-duration-lang={lang}>{formatDuration(monthsBetween(startDate), lang as DurationLang)}</span>)</>
-    )}
+    {hasPromotions
+      ? <ExperienceDuration {...range} />
+      : <>{single.time[lang]} (<ExperienceDuration startDate={single.startDate} endDate={single.endDate} />)</>}
   </time>
   <p class="mb-3 text-base font-normal text-gray-600 dark:text-gray-300" set:html={description[lang]}></p>
-  <ul class="list-disc list-inside mb-3 md:max-w-[80%] pl-3">
-    {bulletPoints.map((bulletPoint: { en: string, es: string }) => (
-      <li class="text-base font-normal marker:text-xl marker:mr-1 text-gray-600 dark:text-gray-300">
-        <span set:html={bulletPoint[lang]} class="-ml-2"></span>
-      </li>
-    ))}
-  </ul>
-  <div class="md:max-w-[80%]">
-    <TecnologiesList technologies={technologies} />
-  </div>
+
+  {hasPromotions ? (
+    <ol class="relative border-s-2 border-gray-200 dark:border-gray-700 ms-1 mt-5">
+      {positions.map((position) => (
+        <li class="mb-8 last:mb-0 ms-6">
+          <span class="absolute w-3 h-3 bg-gray-300 rounded-full -start-[7px] mt-2 ring-4 ring-gray-100 dark:ring-gray-800 dark:bg-gray-600"></span>
+          <h4 class="text-xl font-semibold text-gray-900 dark:text-white">{position.role[lang]}</h4>
+          <time class="block mt-1 mb-3 text-sm font-normal leading-none text-gray-500 dark:text-gray-400 italic">
+            {position.time[lang]} (<ExperienceDuration startDate={position.startDate} endDate={position.endDate} />)
+          </time>
+          <ExperienceHighlights bulletPoints={position.bulletPoints} technologies={position.technologies} />
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <ExperienceHighlights bulletPoints={single.bulletPoints} technologies={single.technologies} />
+  )}
 </li>
