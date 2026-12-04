@@ -3,6 +3,6 @@ export const experiences = {
     'experiences.technologies': 'Technologies & Tools',
   },
   es: {
-    'experiences.technologies': 'Tecnologías & Herramientas',
+    'experiences.technologies': 'Tecnologías y herramientas',
   },
 }
