@@ -145,4 +145,11 @@ export const coreSkills: Skill[] = coreSkillNames.map((name) => {
   return skill;
 });
 
+/** Daily drivers as a readable list, e.g. "Python, TypeScript and AWS". */
+export function coreSkillList(lang: 'en' | 'es') {
+  const names = [...coreSkillNames];
+  const last = names.pop();
+  return `${names.join(', ')} ${lang === 'es' ? 'y' : 'and'} ${last}`;
+}
+
 export const isCoreSkill = (skill: Skill) => coreSkillNames.includes(skill.name);

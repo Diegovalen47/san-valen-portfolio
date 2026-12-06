@@ -7,8 +7,8 @@ const b64 = (p) => readFileSync(resolve(root, p)).toString('base64');
 const bg = `data:image/webp;base64,${b64('src/assets/setup-dark.webp')}`;
 const memoji = `data:image/webp;base64,${b64('src/assets/san_valen_memoji.webp')}`;
 const copy = {
-  en: { role: 'Software Engineer', line: 'Large-scale backend systems, data pipelines and frontends — from architecture to production.' },
-  es: { role: 'Ingeniero de Software', line: 'Sistemas backend de gran escala, pipelines de datos y frontends — de la arquitectura a producción.' },
+  en: { role: 'Software Engineer', line: 'Large-scale backend systems, data & AI pipelines and frontends — from architecture to production.' },
+  es: { role: 'Ingeniero de Software', line: 'Sistemas backend a gran escala, pipelines de datos e IA y frontends — de la arquitectura a producción.' },
 };
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

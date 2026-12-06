@@ -4,6 +4,7 @@ import '@fontsource/arimo/700.css';
 import '@fontsource/arimo/400-italic.css';
 import { profile } from '../../data/profile';
 import { experiences } from '../../data/experiences';
+import { coreSkillList } from '../../data/skills';
 import { useTranslations } from '../../i18n/utils';
 import type { languages } from '../../i18n/ui';
 import { CAREER_START, yearsSince, formatDuration, monthsBetween, formatMonthYear, type DurationLang } from '../../utils/duration';
@@ -16,7 +17,7 @@ const { lang } = Astro.params as { lang: 'en' | 'es' };
 const t = useTranslations(lang as keyof typeof languages);
 
 const years = yearsSince(CAREER_START);
-const summary = t('about.info_1').replace('{years}', String(years));
+const summary = `${t('about.info_1').replace('{years}', String(years))} ${t('about.stack').replace('{stack}', coreSkillList(lang))}`;
 
 const websiteLabel = t('cv.website');
 const gpaFormatted = profile.education.gpa.replace('/', ' / ');
@@ -262,7 +263,7 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
 
       <h2 class="section">{t('experience.title')}</h2>
       {experiences.map((experience) => {
-        // Promotions share the company header, description and a single tools line.
+        // Promotions share the company header and a single tools line; each role keeps its own description.
         const technologies = [...new Set(experience.positions.flatMap((position) => position.technologies))];
         return (
           <div class="entry">
@@ -275,7 +276,7 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
                     <a class="company" href={experience.link} target="_blank">{experience.company}</a>
                   </div>
                   <p class="date-line">{dates}</p>
-                  <p class="description" set:html={experience.description[lang]} />
+                  <p class="description" set:html={`${experience.description[lang]} ${position.description[lang]}`} />
                   <ul class="bullets">
                     {position.bulletPoints.map((bulletPoint) => <li set:html={bulletPoint[lang]} />)}
                   </ul>
@@ -283,6 +284,7 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
               ) : (
                 <>
                   <p class="promotion-head"><span class="job-title">{position.role[lang]}</span> <span class="date-line">{dates}</span></p>
+                  <p class="description" set:html={position.description[lang]} />
                   <ul class="bullets">
                     {position.bulletPoints.map((bulletPoint) => <li set:html={bulletPoint[lang]} />)}
                   </ul>
