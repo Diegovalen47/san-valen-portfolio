@@ -66,6 +66,10 @@ export const experiences: Experience[] = [
             es: "Lideré de cero a uno el diseño y la construcción de un scraper de Instagram sobre Kubernetes que recopila 25 mil perfiles de creadores al día, elevando la tasa de éxito del 60% al 99% y reduciendo los costos en un 50% mediante proxies rotativos, reintentos, caché y proveedores de respaldo.",
           },
           {
+            en: "Owned the user admin rework end to end, from requirements and system design to database, backend and frontend, iterating with AI agents and user feedback until it cleared out over 50% of unused accounts.",
+            es: "Lideré end-to-end el rediseño de la gestión de usuarios: requisitos, diseño del sistema, base de datos, backend y frontend, iterando con agentes de IA y feedback de usuarios hasta depurar más del 50% de cuentas sin uso.",
+          },
+          {
             en: "Joined the engineering hiring process as a technical interviewer.",
             es: "Me sumé al proceso de contratación de ingeniería como entrevistador técnico.",
           },
@@ -170,7 +174,7 @@ export const experiences: Experience[] = [
           },
           {
             en: "Led the frontend implementation of 3 features, integrating them with the backend and blockchain teams.",
-            es: "Lideré la implementación frontend de 3 funcionalidades, integrándolas junto a los equipos de backend y blockchain."
+            es: "Lideré el frontend de 3 funcionalidades, integrándolas con los equipos de backend y blockchain."
           },
           {
             en: "Coordinated the agile delivery of a responsive dashboard with real-time measurement and profitability charts, launched on schedule and used by more than 20 institutional investors.",
