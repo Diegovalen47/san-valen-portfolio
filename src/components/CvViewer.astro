@@ -13,7 +13,13 @@ const pdfUrls: Record<'en' | 'es', string> = {
 };
 const pdfUrl = pdfUrls[lang as 'en' | 'es'];
 
-// "Curriculum Vitae — {name}" split around the placeholder, same pattern as hero.experience.
+// Decorative lines that sketch the CV layout while the real page renders
+const skeletonSections = [
+  { heading: 'w-1/4', lines: ['w-full', 'w-11/12', 'w-4/5'] },
+  { heading: 'w-1/3', lines: ['w-2/5', 'w-full', 'w-full', 'w-10/12', 'w-full', 'w-3/4'] },
+  { heading: 'w-1/5', lines: ['w-2/5', 'w-full', 'w-11/12', 'w-2/3'] },
+  { heading: 'w-1/4', lines: ['w-full', 'w-5/6'] },
+];
 ---
 
 <dialog id="cv-viewer" class="cv-viewer" data-pdf-url={pdfUrl} aria-labelledby="cv-viewer-title">
@@ -21,20 +27,36 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
     <h2 id="cv-viewer-title" class="text-base md:text-lg font-semibold text-gray-900 dark:text-white truncate">
       {t('cv.viewer.title')}
     </h2>
-    <div class="flex items-center gap-2 shrink-0">
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
       <a
         id="cv-viewer-download"
         href={pdfUrl}
         download
-        class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900 rounded-lg"
+        class="inline-flex items-center gap-2 px-3 sm:px-4 py-2 text-sm font-medium text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 dark:focus-visible:ring-blue-900 rounded-lg"
       >
+        <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2m-8 1V4m0 12-4-4m4 4 4-4"/>
+        </svg>
         {t('cv.viewer.download')}
+      </a>
+      <a
+        href={pdfUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        title={t('cv.viewer.open_new_tab')}
+        class="inline-flex items-center justify-center w-9 h-9 text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700 rounded-lg"
+      >
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 14v4.833A1.166 1.166 0 0 1 16.833 20H5.167A1.167 1.167 0 0 1 4 18.833V7.167A1.166 1.166 0 0 1 5.167 6h4.618m4.447-2H20v5.768m-7.889 2.121 7.778-7.778"/>
+        </svg>
+        <span class="sr-only">{t('cv.viewer.open_new_tab')}</span>
       </a>
       <button
         type="button"
         id="cv-viewer-close"
         aria-label={t('cv.viewer.close')}
-        class="inline-flex items-center justify-center w-9 h-9 text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700 rounded-lg focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700"
+        title={t('cv.viewer.close')}
+        class="inline-flex items-center justify-center w-9 h-9 text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-gray-700 rounded-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-gray-200 dark:focus-visible:ring-gray-700"
       >
         <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
           <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
@@ -43,23 +65,58 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
     </div>
   </header>
   <div id="cv-viewer-body" class="cv-viewer-body bg-gray-100 dark:bg-gray-900">
-    <p id="cv-viewer-loading" class="cv-viewer-state text-gray-600 dark:text-gray-300">
-      {t('cv.viewer.loading')}
-    </p>
-    <div id="cv-viewer-error" class="cv-viewer-state flex-col gap-3" hidden>
-      <p class="text-gray-600 dark:text-gray-300">{t('cv.viewer.error')}</p>
-      <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="text-blue-700 dark:text-blue-400 underline">
-        {t('cv.viewer.open_pdf')}
-      </a>
+    <!-- Page-shaped placeholder: keeps the dialog at its final size while PDF.js loads -->
+    <div id="cv-viewer-loading" class="cv-viewer-pages" role="status" aria-live="polite">
+      <div class="cv-viewer-skeleton bg-white dark:bg-gray-800">
+        <div class="cv-viewer-skeleton-lines" aria-hidden="true">
+          <div class="cv-viewer-bar h-6 w-2/5 mx-auto mb-3"></div>
+          <div class="cv-viewer-bar h-3 w-3/5 mx-auto mb-10"></div>
+          {skeletonSections.map((section) => (
+            <div class="mb-8">
+              <div class:list={['cv-viewer-bar cv-viewer-bar-accent h-4 mb-4', section.heading]}></div>
+              {section.lines.map((width) => (
+                <div class:list={['cv-viewer-bar h-2.5 mb-2.5', width]}></div>
+              ))}
+            </div>
+          ))}
+        </div>
+        <div class="cv-viewer-skeleton-status">
+          <div class="flex flex-col items-center gap-3 rounded-2xl bg-white/90 px-6 py-5 shadow-lg dark:bg-gray-800/90">
+            <svg class="cv-viewer-spinner w-8 h-8 text-blue-700 dark:text-blue-400" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.2" stroke-width="3"/>
+              <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <p class="text-sm font-medium text-gray-700 dark:text-gray-200">{t('cv.viewer.loading')}</p>
+          </div>
+        </div>
+      </div>
     </div>
-    <div id="cv-viewer-pages" class="cv-viewer-pages"></div>
+    <div id="cv-viewer-error" class="cv-viewer-state" hidden>
+      <div class="flex flex-col items-center gap-4 max-w-sm">
+        <svg class="w-10 h-10 text-gray-400 dark:text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 13V8m0 8h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+        </svg>
+        <p class="text-gray-700 dark:text-gray-200">{t('cv.viewer.error')}</p>
+        <div class="flex flex-wrap justify-center gap-2">
+          <a href={pdfUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-900 bg-white border border-gray-200 rounded-lg hover:bg-gray-100 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-600 dark:hover:bg-gray-700">
+            {t('cv.viewer.open_pdf')}
+          </a>
+          <a href={pdfUrl} download class="inline-flex items-center px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800">
+            {t('cv.viewer.download')}
+          </a>
+        </div>
+      </div>
+    </div>
+    <div id="cv-viewer-pages" class="cv-viewer-pages" hidden></div>
   </div>
 </dialog>
 
 <style is:global>
   .cv-viewer {
-    width: 100%;
+    width: calc(100% - 2rem);
     max-width: 900px;
+    /* Fixed height: the dialog opens at its final size instead of growing when the PDF arrives */
+    height: 90vh;
     max-height: 90vh;
     padding: 0;
     border: 0;
@@ -71,10 +128,16 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
   .cv-viewer[open] {
     display: flex;
     flex-direction: column;
+    animation: cv-viewer-in 160ms ease-out;
   }
 
   .cv-viewer::backdrop {
     background: rgba(17, 24, 39, 0.6);
+    backdrop-filter: blur(2px);
+  }
+
+  .cv-viewer[open]::backdrop {
+    animation: cv-viewer-fade 160ms ease-out;
   }
 
   .cv-viewer-body {
@@ -82,6 +145,7 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
     flex: 1;
     min-height: 0;
     overflow-y: auto;
+    scrollbar-gutter: stable;
   }
 
   .cv-viewer-state {
@@ -94,9 +158,9 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
     padding: 2rem;
   }
 
-  /* The `hidden` attribute has the same specificity as `.cv-viewer-state`'s `display: flex`
-     above; without this rule the later class declaration would win and keep it visible. */
-  .cv-viewer-state[hidden] {
+  /* The `hidden` attribute loses to the `display` rules above without this */
+  .cv-viewer-state[hidden],
+  .cv-viewer-pages[hidden] {
     display: none;
   }
 
@@ -110,6 +174,86 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
 
   .cv-viewer-page {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    animation: cv-viewer-fade 200ms ease-out;
+  }
+
+  /* Same proportions as the CV page (8.5in x 13in) */
+  .cv-viewer-skeleton {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 8.5 / 13;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+  }
+
+  .cv-viewer-skeleton-lines {
+    padding: 7% 8%;
+  }
+
+  .cv-viewer-bar {
+    border-radius: 9999px;
+    background: #e5e7eb;
+    animation: cv-viewer-pulse 1.4s ease-in-out infinite;
+  }
+
+  .cv-viewer-bar-accent {
+    background: #bfdbfe;
+  }
+
+  .dark .cv-viewer-bar {
+    background: #374151;
+  }
+
+  .dark .cv-viewer-bar-accent {
+    background: #1e3a8a;
+  }
+
+  /* Pinned to the visible area so the status stays in view on tall pages */
+  .cv-viewer-skeleton-status {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: min(100%, calc(90vh - 5rem));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .cv-viewer-spinner {
+    animation: cv-viewer-spin 0.8s linear infinite;
+  }
+
+  @keyframes cv-viewer-in {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes cv-viewer-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes cv-viewer-pulse {
+    50% { opacity: 0.45; }
+  }
+
+  @keyframes cv-viewer-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cv-viewer[open],
+    .cv-viewer[open]::backdrop,
+    .cv-viewer-page,
+    .cv-viewer-bar {
+      animation: none;
+    }
+
+    .cv-viewer-spinner {
+      animation-duration: 2.4s;
+    }
   }
 
   @media (max-width: 767px) {
@@ -117,10 +261,14 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
       max-width: 100%;
       max-height: 100%;
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
       margin: 0;
       inset: 0;
       border-radius: 0;
+    }
+
+    .cv-viewer-skeleton-status {
+      height: min(100%, calc(100dvh - 6rem));
     }
   }
 </style>
@@ -138,10 +286,23 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
   let cachedDoc: import('pdfjs-dist').PDFDocumentProxy | null = null;
   let loadPromise: Promise<import('pdfjs-dist').PDFDocumentProxy> | null = null;
   let renderGeneration = 0;
+  let renderedWidth = 0;
   let resizeTimeout: number | undefined;
 
   function getPdfUrl(): string {
     return dialog?.dataset.pdfUrl ?? '';
+  }
+
+  /** Width available for a page: the visible container minus its horizontal padding. */
+  function getContentWidth(container: HTMLElement): number {
+    const style = getComputedStyle(container);
+    return container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+  }
+
+  function showState(state: 'loading' | 'error' | 'pages') {
+    loadingState?.toggleAttribute('hidden', state !== 'loading');
+    errorState?.toggleAttribute('hidden', state !== 'error');
+    pagesContainer?.toggleAttribute('hidden', state !== 'pages');
   }
 
   /** Imports pdfjs-dist and its worker only once, and caches the parsed document between opens. */
@@ -158,59 +319,66 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
         cachedDoc = doc;
         return doc;
       })();
+      // Allow a retry on the next open if this attempt failed
+      loadPromise.catch(() => { loadPromise = null; });
     }
     return loadPromise;
   }
 
-  /** Renders every page to a canvas fitted to the current body width, sharpened for the device pixel ratio. */
-  async function renderPages() {
-    if (!pagesContainer) return;
+  /**
+   * Renders every page to a canvas fitted to `width`, sharpened for the device pixel ratio.
+   * Canvases replace the current content only once all of them are ready, so re-renders never flash.
+   */
+  async function renderPages(width: number) {
+    if (!pagesContainer) return false;
     const doc = await loadPdfDocument();
     const generation = ++renderGeneration;
     const dpr = window.devicePixelRatio || 1;
-    const availableWidth = pagesContainer.clientWidth || pagesContainer.getBoundingClientRect().width;
     const canvases: HTMLCanvasElement[] = [];
 
     for (let pageNumber = 1; pageNumber <= doc.numPages; pageNumber += 1) {
-      if (generation !== renderGeneration) return; // A newer render (resize/reopen) superseded this one.
+      if (generation !== renderGeneration) return false; // A newer render (resize/reopen) superseded this one.
 
       const page = await doc.getPage(pageNumber);
       const baseViewport = page.getViewport({ scale: 1 });
-      const fitScale = availableWidth / baseViewport.width;
+      const fitScale = width / baseViewport.width;
       const viewport = page.getViewport({ scale: fitScale * dpr });
 
       const canvas = document.createElement('canvas');
       canvas.className = 'cv-viewer-page';
-      canvas.width = viewport.width;
-      canvas.height = viewport.height;
-      canvas.style.width = `${viewport.width / dpr}px`;
-      canvas.style.height = `${viewport.height / dpr}px`;
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.width = `${Math.floor(viewport.width / dpr)}px`;
+      canvas.style.height = `${Math.floor(viewport.height / dpr)}px`;
 
-      if (generation !== renderGeneration) return;
+      if (generation !== renderGeneration) return false;
       await page.render({ canvas, viewport }).promise;
       canvases.push(canvas);
     }
 
-    if (generation === renderGeneration) {
-      pagesContainer.replaceChildren(...canvases);
-    }
+    if (generation !== renderGeneration) return false;
+    pagesContainer.replaceChildren(...canvases);
+    renderedWidth = width;
+    return true;
   }
 
   async function openViewer(trigger: HTMLElement) {
-    if (!dialog) return;
+    if (!dialog || !pagesContainer || !loadingState) return;
     lastFocusedElement = trigger;
-    loadingState?.removeAttribute('hidden');
-    errorState?.setAttribute('hidden', '');
+    const alreadyRendered = pagesContainer.childElementCount > 0;
+    showState(alreadyRendered ? 'pages' : 'loading');
     dialog.showModal();
     document.body.style.overflow = 'hidden';
 
+    // Measure whichever block is visible; both share the same padding
+    const width = getContentWidth(alreadyRendered ? pagesContainer : loadingState);
+    if (alreadyRendered && width === renderedWidth) return;
+
     try {
-      await renderPages();
-      loadingState?.setAttribute('hidden', '');
+      if (await renderPages(width)) showState('pages');
     } catch (error) {
       console.error('Failed to render CV preview', error);
-      loadingState?.setAttribute('hidden', '');
-      errorState?.removeAttribute('hidden');
+      showState('error');
     }
   }
 
@@ -219,10 +387,12 @@ const pdfUrl = pdfUrls[lang as 'en' | 'es'];
   }
 
   function handleResize() {
-    if (!dialog?.open) return;
+    if (!dialog?.open || !pagesContainer || pagesContainer.hidden) return;
     window.clearTimeout(resizeTimeout);
     resizeTimeout = window.setTimeout(() => {
-      renderPages().catch((error) => console.error('Failed to re-render CV preview', error));
+      const width = getContentWidth(pagesContainer);
+      if (width === renderedWidth) return;
+      renderPages(width).catch((error) => console.error('Failed to re-render CV preview', error));
     }, 200);
   }
 
