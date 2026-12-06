@@ -27,7 +27,7 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
     <div class="w-full md:w-9/12 lg:w-7/12 flex flex-col">
       <h1 class="text-center self-center md:self-start md:text-left mb-4 text-4xl font-extrabold tracking-tight text-gray-900 md:text-5xl lg:text-6xl dark:text-white typewriter max-w-fit z-10">{t('hero.title')}.</h1>
       <p class="text-center md:text-left mb-6 text-base sm:text-xl md:text-2xl text-gray-500 lg:text-xl dark:text-gray-400 md:max-w-[95%] fade-in-element animation-delay-1">
-        <span class="font-bold">{experienceBefore}<span data-years-since={CAREER_START}>{yearsSince(CAREER_START)}</span>{experienceAfter}.</span>
+        <span class="font-bold">{experienceBefore}<span data-years-since={CAREER_START}>{yearsSince(CAREER_START)}</span>{experienceAfter}</span>
         <span class="text-yellow-700 dark:text-yellow-500 font-bold">{t('hero.role')}.</span>
         <span>{t('hero.description')}</span>
       </p>
