@@ -53,6 +53,6 @@ src/
 
 ## Git workflow
 
-- Commit directly to `master`; no PRs for this repo.
+- Work on a feature branch created from `master`, then open a PR with `gh pr create` and merge it with a merge commit (`gh pr merge --merge`).
 - Use Conventional Commits (`feat(scope):`, `fix(scope):`, `chore:`, `docs:`) and keep commits scoped to one concern.
-- **Pushing to `master` triggers a production deployment.** Build and check locally before pushing.
+- **Merging into `master` triggers a production deployment.** Build and check locally before merging.
