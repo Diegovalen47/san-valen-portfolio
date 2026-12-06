@@ -1,19 +1,29 @@
 ---
+import type { languages } from '../../i18n/ui';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Image {
   src: string;
   alt: string;
 }
 
-const { images } = Astro.props; 
+interface Props {
+  id: string;
+  images: Image[];
+}
+
+const { id, images } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang as keyof typeof languages);
 ---
 
-<div id="controls-carousel" class="relative w-full md:w-3/12" data-carousel="static">
+<div id={id} class="relative w-full md:w-3/12 shrink-0" data-carousel="static">
   <!-- Carousel wrapper -->
   <div class="relative overflow-hidden rounded-3xl w-full aspect-square">
     {
-      images.map((image: Image) => (
+      images.map((image) => (
         <div class="hidden duration-700 ease-in-out" data-carousel-item>
-          <img src={image.src} class="h-full object-cover absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt={image.alt}>
+          <img src={image.src} class="h-full object-cover absolute block -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt={image.alt} decoding="async" />
         </div>
       ))
     }
@@ -24,7 +34,7 @@ const { images } = Astro.props;
           <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 1 1 5l4 4"/>
           </svg>
-          <span class="sr-only">Previous</span>
+          <span class="sr-only">{t('projects.previous_image')}</span>
       </span>
   </button>
   <button type="button" class="absolute top-0 end-0 z-30 flex items-center justify-center h-full px-4 cursor-pointer group focus:outline-none" data-carousel-next>
@@ -32,7 +42,7 @@ const { images } = Astro.props;
           <svg class="w-4 h-4 text-white dark:text-gray-800 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
           </svg>
-          <span class="sr-only">Next</span>
+          <span class="sr-only">{t('projects.next_image')}</span>
       </span>
   </button>
 </div>

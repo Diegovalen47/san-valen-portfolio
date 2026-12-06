@@ -260,7 +260,7 @@ const gpaFormatted = profile.education.gpa.replace('/', ' / ');
 
       <p class="summary">{summary}</p>
 
-      <h2 class="section">{t('nav.experience')}</h2>
+      <h2 class="section">{t('experience.title')}</h2>
       {experiences.map((experience) => {
         // Promotions share the company header, description and a single tools line.
         const technologies = [...new Set(experience.positions.flatMap((position) => position.technologies))];

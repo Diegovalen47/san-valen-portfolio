@@ -8,62 +8,101 @@ import SanValenPic from '../assets/sanvalenjs_pic.webp';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang as keyof typeof languages)
+
+// Same order as the sections on the page
+const links = [
+  { href: '#experience', label: t('nav.experience') },
+  { href: '#projects', label: t('nav.projects') },
+  { href: '#skills', label: t('nav.skills') },
+  { href: '#about', label: t('nav.about') },
+  { href: '#contact', label: t('nav.contact') },
+];
 ---
 
 <header class="fixed top-0 left-0 z-40 w-full transition-all duration-300" id="navbar">
   <nav class="max-w-screen-xl flex flex-wrap items-center justify-between lg:gap-12 mx-auto px-4 py-2">
-    <a href="#about" class="flex items-center space-x-3 rtl:space-x-reverse">
-      <img src={SanValenPic.src} class="h-8 rounded-full" alt="Valentín Osorio" />
+    <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse rounded-full">
+      <img src={SanValenPic.src} class="h-8 rounded-full" alt="" />
+      <span class="sr-only">{t('nav.home')}</span>
     </a>
     <div class="flex-grow"></div>
     <div class="flex items-center lg:order-2 space-x-1 lg:space-x-0 rtl:space-x-reverse">
         <LanguagePicker />
         <ThemeSwitch />
-        <button data-collapse-toggle="navbar-language" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-language" aria-expanded="false">
-          <span class="sr-only">Open main menu</span>
+        <button data-collapse-toggle="navbar-menu" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-menu" aria-expanded="false">
+          <span class="sr-only">{t('nav.open_menu')}</span>
           <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
           </svg>
         </button>
     </div>
-    <div class="items-center justify-between hidden w-full lg:flex lg:w-auto lg:order-1" id="navbar-language">
+    <div class="items-center justify-between hidden w-full lg:flex lg:w-auto lg:order-1" id="navbar-menu">
       <ul class="flex flex-col font-medium p-4 lg:p-0 mt-4 lg:space-x-8 rtl:space-x-reverse lg:flex-row lg:mt-0 backdrop-blur-lg bg-white/70 dark:bg-gray-900/70 shadow-sm -m-4 lg:m-0 lg:backdrop-blur-none lg:shadow-none lg:bg-transparent lg:dark:bg-transparent">
-        <li>
-          <a href="#experience" class="transition-all text-center duration-300 block py-2 px-3 lg:p-0 text-gray-900 rounded hover:bg-gray-100 lg:hover:bg-transparent lg:hover:text-blue-700 dark:text-white lg:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">{t('nav.experience')}</a>
-        </li>
-        <li>
-          <a href="#projects" class="transition-all text-center duration-300 block py-2 px-3 lg:p-0 text-gray-900 rounded hover:bg-gray-100 lg:hover:bg-transparent lg:hover:text-blue-700 dark:text-white lg:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">{t('nav.projects')}</a>
-        </li>
-        <li>
-          <a href="#about" class="transition-all text-center duration-300 block py-2 px-3 lg:p-0 text-gray-900 rounded hover:bg-gray-100 lg:hover:bg-transparent lg:hover:text-blue-700 dark:text-white lg:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">{t('nav.about')}</a>
-        </li>
-        <li>
-          <a href="#contact" class="transition-all text-center duration-300 block py-2 px-3 lg:p-0 text-gray-900 rounded hover:bg-gray-100 lg:hover:bg-transparent lg:hover:text-blue-700 dark:text-white lg:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">{t('nav.contact')}</a>
-        </li>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} data-nav-link class="transition-all text-center duration-300 block py-2 px-3 lg:p-0 text-gray-900 rounded hover:bg-gray-100 lg:hover:bg-transparent lg:hover:text-blue-700 dark:text-white lg:dark:hover:text-blue-500 dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700 aria-[current=true]:text-blue-700 dark:aria-[current=true]:text-blue-400">{link.label}</a>
+          </li>
+        ))}
       </ul>
     </div>
   </nav>
 </header>
 
 <script>
-  // Función para controlar el cambio de estilo en la navbar durante scroll
+  const navbar = document.getElementById('navbar');
+  const menu = document.getElementById('navbar-menu');
+  const menuToggle = document.querySelector<HTMLButtonElement>('[data-collapse-toggle="navbar-menu"]');
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]');
+
+  // Blurred background once the page is scrolled
   function handleScroll() {
-    const navbar = document.getElementById('navbar');
-    
-    if (navbar) {
-      if (window.scrollY > 10) {
-        // Aplicar efecto blur cuando hay scroll
-        navbar.classList.add('backdrop-blur-lg', 'bg-white/70', 'dark:bg-gray-900/70', 'shadow-sm');
-      } else {
-        // Remover efecto cuando está en la parte superior
-        navbar.classList.remove('backdrop-blur-lg', 'bg-white/70', 'dark:bg-gray-900/70', 'shadow-sm');
-      }
-    }
+    const scrolled = window.scrollY > 10;
+    navbar?.classList.toggle('backdrop-blur-lg', scrolled);
+    navbar?.classList.toggle('bg-white/70', scrolled);
+    navbar?.classList.toggle('dark:bg-gray-900/70', scrolled);
+    navbar?.classList.toggle('shadow-sm', scrolled);
+  }
+  handleScroll();
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  // Flowbite's collapse does not close itself: close the mobile menu after picking a section
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      const menuIsOpen = menu && !menu.classList.contains('hidden');
+      const isMobile = menuToggle && getComputedStyle(menuToggle).display !== 'none';
+      if (menuIsOpen && isMobile) menuToggle.click();
+    });
+  });
+
+  // Highlight the link of the section currently in view
+  const sections = [...navLinks]
+    .map((link) => document.querySelector<HTMLElement>(link.hash))
+    .filter((section): section is HTMLElement => section !== null);
+
+  function setActive(id: string | null) {
+    navLinks.forEach((link) => {
+      if (link.hash === `#${id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
   }
 
-  // Inicializar el estado de la navbar según la posición actual
-  document.addEventListener('DOMContentLoaded', handleScroll);
-  
-  // Añadir event listener para el evento de scroll
-  window.addEventListener('scroll', handleScroll);
+  const visible = new Set<string>();
+
+  function updateActive() {
+    // The last section is short and may never reach the middle band, so it wins once the page bottom is reached
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const current = atBottom ? sections[sections.length - 1] : sections.find((section) => visible.has(section.id));
+    setActive(current?.id ?? null);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target.id);
+      else visible.delete(entry.target.id);
+    });
+    updateActive();
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  sections.forEach((section) => observer.observe(section));
+  window.addEventListener('scroll', updateActive, { passive: true });
 </script>

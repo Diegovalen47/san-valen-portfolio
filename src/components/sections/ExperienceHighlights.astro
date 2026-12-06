@@ -1,21 +1,52 @@
 ---
-import { getLangFromUrl } from '../../i18n/utils';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import TecnologiesList from "../TecnologiesList.astro";
 import type { Position } from "../../data/experiences";
 
-interface Props extends Pick<Position, 'bulletPoints' | 'technologies'> {}
+interface Props extends Pick<Position, 'bulletPoints' | 'technologies'> {
+  /** Show only the first bullet point and fold the rest behind a toggle. */
+  collapsed?: boolean;
+}
 
 const lang = getLangFromUrl(Astro.url) as 'en' | 'es';
-const { bulletPoints, technologies } = Astro.props;
+const t = useTranslations(lang);
+const { bulletPoints, technologies, collapsed = false } = Astro.props;
+
+const visibleCount = collapsed ? 1 : bulletPoints.length;
+const visible = bulletPoints.slice(0, visibleCount);
+const hidden = bulletPoints.slice(visibleCount);
+const showMoreLabel = hidden.length === 1
+  ? t('experience.show_more_one')
+  : t('experience.show_more').replace('{count}', String(hidden.length));
+const listClass = 'list-disc list-inside md:max-w-[80%] pl-3';
+const itemClass = 'text-base font-normal marker:text-xl marker:mr-1 text-gray-600 dark:text-gray-300';
 ---
 
-<ul class="list-disc list-inside mb-3 md:max-w-[80%] pl-3">
-  {bulletPoints.map((bulletPoint) => (
-    <li class="text-base font-normal marker:text-xl marker:mr-1 text-gray-600 dark:text-gray-300">
+<ul class:list={[listClass, hidden.length ? 'mb-1' : 'mb-3']}>
+  {visible.map((bulletPoint) => (
+    <li class={itemClass}>
       <span set:html={bulletPoint[lang]} class="-ml-2"></span>
     </li>
   ))}
 </ul>
+{hidden.length > 0 && (
+  <details class="group/more mb-3">
+    <summary class="inline-flex items-center gap-1 cursor-pointer list-none rounded-lg pl-3 py-1 text-sm font-medium text-blue-700 hover:underline dark:text-blue-400 [&::-webkit-details-marker]:hidden">
+      <span class="group-open/more:hidden">{showMoreLabel}</span>
+      <span class="hidden group-open/more:inline">{t('experience.show_less')}</span>
+      <svg class="w-3 h-3 transition-transform group-open/more:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 4 4 4-4"/>
+      </svg>
+    </summary>
+    <ul class:list={[listClass, 'mt-1']}>
+      {hidden.map((bulletPoint) => (
+        <li class={itemClass}>
+          <span set:html={bulletPoint[lang]} class="-ml-2"></span>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
 <div class="md:max-w-[80%]">
   <TecnologiesList technologies={technologies} />
 </div>

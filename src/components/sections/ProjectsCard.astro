@@ -1,44 +1,51 @@
 ---
 import ProjectCardCarousel from './ProjectCardCarousel.astro';
-import LinkIcon from '../icons/LinkIcon.astro';
+import Github from '../icons/Github.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import type { languages } from '../../i18n/ui';
 import TecnologiesList from '../TecnologiesList.astro';
 
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  link: string;
+  linkLabel: string;
+  codeLink: string;
+  time: string;
+  technologies: string[];
+  images: { src: string; alt: string }[];
+}
+
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang as keyof typeof languages)
 
-const { images, title, description, link, codeLink, technologies, time } = Astro.props;
+const { id, images, title, description, link, linkLabel, codeLink, technologies, time } = Astro.props;
 ---
 
 <li>
-  <article class="flex flex-col md:flex-row items-center bg-gray-100 rounded-l dark:bg-gray-800 min-h-full">
-    <ProjectCardCarousel images={images} />
-    <div class="flex flex-col justify-between px-2 md:px-6 py-6 md:py-2 leading-normal flex-grow md:w-9/12 md:h-[320px]">
-      <div class="flex-grow flex flex-col justify-start">
-        <div>
-          <h3 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white flex flex-row gap-1 items-center">
-            {title}
-            <div class="text-black dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm p-1.5 px-1 text-center inline-flex items-center gap-1 dark:border-blue-500 dark:focus:ring-blue-800 hover:bg-gray-100 dark:hover:bg-gray-700">
-              <a href={link} target="_blank">
-                <LinkIcon />
-              </a>
-              <span class="sr-only">Link to the project {title}</span>
-            </div>
-          </h3>
-          <time class="block mb-2 text-sm font-normal leading-none text-gray-500 dark:text-gray-400 italic">{time}</time>
-        </div>
-        <div>
-          <p class="mb-3 text-md font-normal text-gray-600 dark:text-gray-300 h-full" set:html={description}></p>
-        </div>
+  <article class="flex flex-col md:flex-row md:items-start gap-6 bg-white rounded-l dark:bg-gray-900">
+    <ProjectCardCarousel id={`${id}-carousel`} images={images} />
+    <div class="flex flex-col gap-4 px-2 md:px-0 leading-normal flex-grow md:w-9/12">
+      <div>
+        <h3 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">{title}</h3>
+        <time class="block mb-3 text-sm font-normal leading-none text-gray-500 dark:text-gray-400 italic">{time}</time>
+        <p class="text-md font-normal text-gray-600 dark:text-gray-300" set:html={description}></p>
       </div>
-      <div>        
-        <TecnologiesList technologies={technologies} />
-        <div class="flex flex-row">
-          <a href={codeLink} target="_blank" class="text-left hover:underline text-gray-500 dark:text-gray-400">
-            {t('projects.see_code')}
-          </a>
-        </div>
+      <TecnologiesList technologies={technologies} />
+      <div class="flex flex-wrap gap-3">
+        <a href={link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-2.5 px-5 text-sm font-medium text-white rounded-2xl bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
+          {linkLabel}
+          <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 14v4.833A1.166 1.166 0 0 1 16.833 20H5.167A1.167 1.167 0 0 1 4 18.833V7.167A1.166 1.166 0 0 1 5.167 6h4.618m4.447-2H20v5.768m-7.889 2.121 7.778-7.778"/>
+          </svg>
+          <span class="sr-only">({title})</span>
+        </a>
+        <a href={codeLink} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 py-2.5 px-5 text-sm font-medium text-gray-900 rounded-2xl bg-white border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
+          <span class="[&_svg]:w-4 [&_svg]:h-4 inline-flex"><Github /></span>
+          {t('projects.see_code')}
+          <span class="sr-only">({title})</span>
+        </a>
       </div>
     </div>
   </article>
