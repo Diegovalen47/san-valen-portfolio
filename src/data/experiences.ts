@@ -8,6 +8,8 @@ type Localized = { en: string; es: string };
 export interface Position {
   role: Localized;
   time: Localized;
+  /** What the role covered: responsibilities and scope, one sentence. */
+  description: Localized;
   startDate: string;
   endDate?: string;
   bulletPoints: Localized[];
@@ -22,6 +24,7 @@ export interface Experience {
   link: string;
   logo: ImageMetadata;
   company: string;
+  /** What the company or product does, without the role. */
   description: Localized;
   positions: Position[];
 }
@@ -39,8 +42,8 @@ export const experiences: Experience[] = [
     logo: LinqiaLogo,
     company: "Linqia",
     description: {
-      en: "Influencer marketing platform for Instagram, TikTok and other social networks, where I design, build and maintain backend systems, frontend applications and data pipelines.",
-      es: "Plataforma de marketing de influencers en Instagram, TikTok y otras redes sociales, donde diseño, construyo y mantengo sistemas backend, aplicaciones frontend y pipelines de datos.",
+      en: "Influencer marketing platform for Instagram, TikTok and other social networks.",
+      es: "Plataforma de marketing de influencers en Instagram, TikTok y otras redes sociales.",
     },
     positions: [
       {
@@ -51,6 +54,10 @@ export const experiences: Experience[] = [
         time: {
           en: "December 2026 - Present",
           es: "Diciembre 2026 - Presente",
+        },
+        description: {
+          en: "Lead projects from design to production, building and maintaining backend systems, frontend applications and data pipelines.",
+          es: "Lidero proyectos desde el diseño hasta producción, construyendo y manteniendo sistemas backend, aplicaciones frontend y pipelines de datos.",
         },
         startDate: "2026-12",
         bulletPoints: [
@@ -74,6 +81,10 @@ export const experiences: Experience[] = [
           en: "June 2025 - December 2026",
           es: "Junio 2025 - Diciembre 2026",
         },
+        description: {
+          en: "Designed, built and maintained backend systems, frontend applications and data pipelines.",
+          es: "Diseñé, construí y mantuve sistemas backend, aplicaciones frontend y pipelines de datos.",
+        },
         startDate: "2025-06",
         endDate: "2026-12",
         bulletPoints: [
@@ -95,8 +106,8 @@ export const experiences: Experience[] = [
     logo: ApsideLogo,
     company: "Apside",
     description: {
-      en: "Insurance quoting tools used by sales executives, where I developed and maintained features across multiple frontend and backend microservices.",
-      es: "Herramientas de cotización de seguros usadas por ejecutivos de ventas, donde desarrollé y mantuve funcionalidades en múltiples microservicios frontend y backend.",
+      en: "Insurance quoting tools used by sales executives.",
+      es: "Herramientas de cotización de seguros usadas por ejecutivos de ventas.",
     },
     positions: [
       {
@@ -107,6 +118,10 @@ export const experiences: Experience[] = [
         time: {
           en: "June 2024 - June 2025",
           es: "Junio 2024 - Junio 2025",
+        },
+        description: {
+          en: "Developed and maintained features across multiple frontend and backend microservices.",
+          es: "Desarrollé y mantuve funcionalidades en múltiples microservicios frontend y backend.",
         },
         startDate: "2024-06",
         endDate: "2025-06",
@@ -129,8 +144,8 @@ export const experiences: Experience[] = [
     logo: UnergyLogo,
     company: "Unergy",
     description: {
-      en: "Web3 crowdfunding platform for solar energy projects, where I turned designs and requirements into interactive, easy-to-use interfaces.",
-      es: "Plataforma de crowdfunding web3 para proyectos de energía solar, donde convertí diseños y requisitos en interfaces interactivas y fáciles de usar."
+      en: "Web3 crowdfunding platform for solar energy projects.",
+      es: "Plataforma de crowdfunding web3 para proyectos de energía solar.",
     },
     positions: [
       {
@@ -141,6 +156,10 @@ export const experiences: Experience[] = [
         time: {
           en: "October 2022 - June 2024",
           es: "Octubre 2022 - Junio 2024",
+        },
+        description: {
+          en: "Turned designs and requirements into interactive, easy-to-use interfaces.",
+          es: "Convertí diseños y requisitos en interfaces interactivas y fáciles de usar.",
         },
         startDate: "2022-10",
         endDate: "2024-06",
