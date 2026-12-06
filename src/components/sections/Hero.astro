@@ -34,7 +34,7 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
       <div class="flex flex-col justify-start md:flex-row space-y-0 text-right gap-3 mb-6 fade-in-element animation-delay-1">
         <a href="#experience" class="inline-flex justify-center items-center py-3 px-8 md:px-24 text-base font-medium text-center text-white rounded-2xl bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 dark:focus:ring-blue-900">
           {t('hero.actions.contact_me')}
-          <div class="animate-bounce transition-all duration-300 ml-1">
+          <div class="arrow-bounce ml-1">
             <svg class="w-3.5 h-3.5 rotate-90 ms-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
               <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
             </svg>
@@ -82,7 +82,9 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
     overflow: hidden;
     border-right: .15em solid transparent;
     white-space: nowrap;
-    animation: typing 2.5s steps(40, end), blink-caret .75s step-end infinite;
+    /* The caret blinks three times and disappears 2s after load. Typing lasts
+       the same 2s so the caret never leaves before the title is complete. */
+    animation: typing 2s steps(40, end), blink-caret calc(2s / 3) step-end 3;
     line-height: 1.2;
   }
 
@@ -93,7 +95,24 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
 
   @keyframes blink-caret {
     from, to { border-color: transparent }
-    50% { border-color: #c27803}
+    50% { border-color: theme('colors.blue.700') }
+  }
+
+  /* Tailwind's bounce shifted half a cycle so it starts and ends at rest.
+     It waits for the button's fade-in, bounces for 2s and then stays still. */
+  .arrow-bounce {
+    animation: arrow-bounce 1s 0.5s 2;
+  }
+
+  @keyframes arrow-bounce {
+    0%, 100% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+    50% {
+      transform: translateY(-25%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
   }
   
   /* Estilos para los enlaces sociales */
@@ -162,7 +181,7 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
       animation: none;
     }
 
-    .animate-bounce,
+    .arrow-bounce,
     .social-link,
     .social-name {
       animation: none;
