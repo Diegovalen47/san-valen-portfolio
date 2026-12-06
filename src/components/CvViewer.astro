@@ -22,7 +22,7 @@ const skeletonSections = [
 ];
 ---
 
-<dialog id="cv-viewer" class="cv-viewer" data-pdf-url={pdfUrl} aria-labelledby="cv-viewer-title">
+<dialog id="cv-viewer" class="cv-viewer bg-gray-100 dark:bg-gray-900" data-pdf-url={pdfUrl} aria-labelledby="cv-viewer-title">
   <header class="flex items-center justify-between gap-3 px-4 py-3 border-b border-gray-200 bg-white dark:bg-gray-800 dark:border-gray-700">
     <h2 id="cv-viewer-title" class="text-base md:text-lg font-semibold text-gray-900 dark:text-white truncate">
       {t('cv.viewer.title')}
@@ -125,6 +125,11 @@ const skeletonSections = [
     overflow: hidden;
   }
 
+  /* Native scrollbar and controls follow the site theme instead of staying light */
+  .dark .cv-viewer {
+    color-scheme: dark;
+  }
+
   .cv-viewer[open] {
     display: flex;
     flex-direction: column;
@@ -146,6 +151,12 @@ const skeletonSections = [
     min-height: 0;
     overflow-y: auto;
     scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #9ca3af transparent;
+  }
+
+  .dark .cv-viewer-body {
+    scrollbar-color: #4b5563 transparent;
   }
 
   .cv-viewer-state {
