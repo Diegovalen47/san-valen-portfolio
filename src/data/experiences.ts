@@ -62,8 +62,8 @@ export const experiences: Experience[] = [
         startDate: "2026-12",
         bulletPoints: [
           {
-            en: "Led the 0-to-1 design and build of a Kubernetes-hosted Instagram scraper that collects 25K creator profiles a day, raising the scrape success rate from 60% to 99% and cutting costs by 50% through rotating proxies, retries, caching and provider fallbacks.",
-            es: "Lideré de cero a uno el diseño y la construcción de un scraper de Instagram sobre Kubernetes que recopila 25 mil perfiles de creadores al día, elevando la tasa de éxito del 60% al 99% y reduciendo los costos en un 50% mediante proxies rotativos, reintentos, caché y proveedores de respaldo.",
+            en: "Led the 0→1 design and build of a Kubernetes-hosted Instagram scraper that collects 25K creator profiles a day, raising the scrape success rate from 60% to 99% and cutting costs by 50% through rotating proxies, retries, caching and provider fallbacks.",
+            es: "Lideré de 0→1 el diseño y la construcción de un scraper de Instagram sobre Kubernetes que recopila 25 mil perfiles de creadores al día, elevando la tasa de éxito del 60% al 99% y reduciendo los costos en un 50% mediante proxies rotativos, reintentos, caché y proveedores de respaldo.",
           },
           {
             en: "Owned the user admin rework end to end, from requirements and system design to database, backend and frontend, iterating with AI agents and user feedback until it cleared out over 50% of unused accounts.",
