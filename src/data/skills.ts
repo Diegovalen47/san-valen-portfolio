@@ -130,3 +130,19 @@ export const skillsCategories: SkillsCategory[] = [
     ],
   },
 ];
+
+/**
+ * The stack used day to day, highlighted above the full list. Names must
+ * match a skill in `skillsCategories`, which provides the logo.
+ */
+const coreSkillNames = ['Python', 'TypeScript', 'Java', 'Vue.js', 'FastAPI', 'Kubernetes', 'AWS', 'Playwright'];
+
+const allSkills = skillsCategories.flatMap((category) => category.skills);
+
+export const coreSkills: Skill[] = coreSkillNames.map((name) => {
+  const skill = allSkills.find((candidate) => candidate.name === name);
+  if (!skill) throw new Error(`Core skill "${name}" is missing from skillsCategories`);
+  return skill;
+});
+
+export const isCoreSkill = (skill: Skill) => coreSkillNames.includes(skill.name);

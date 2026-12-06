@@ -1,8 +1,7 @@
 ---
 import Footer from '../components/Footer.astro';
 import Navbar from '../components/Navbar.astro';
-import { getLangFromUrl } from '../i18n/utils';
-import CustomCursor from '../components/CustomCursor.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import CvViewer from '../components/CvViewer.astro';
 
 interface Props {
@@ -15,6 +14,18 @@ interface Props {
 const { title, description, keywords, author } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Absolute URLs: link previews (LinkedIn, WhatsApp, Slack) ignore relative paths
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, site).href;
+const alternates = [
+  { hreflang: 'en', href: new URL('/en/', site).href },
+  { hreflang: 'es', href: new URL('/es/', site).href },
+  { hreflang: 'x-default', href: new URL('/', site).href },
+];
+const ogImage = new URL(`/og-${lang}.png`, site).href;
+const ogLocale = lang === 'es' ? 'es_CO' : 'en_US';
 ---
 
 <!doctype html>
@@ -24,20 +35,26 @@ const lang = getLangFromUrl(Astro.url);
 		<meta name="description" content={description} />
 		<meta name="keywords" content={keywords} />
 		<meta name="author" content={author} />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/webp" href="/san_valen_memoji.webp" />
 		<meta name="generator" content={Astro.generator} />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />)}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
-    <meta property="og:image" content="/san_valen_memoji.webp" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={author} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="/san_valen_memoji.webp" />
-    <link rel="canonical" href={Astro.url} />
+    <meta name="twitter:image" content={ogImage} />
 		<title>{title}</title>
     <script>
       // On page load or when changing themes, best to add inline in `head` to avoid FOUC
@@ -49,7 +66,7 @@ const lang = getLangFromUrl(Astro.url);
     </script>
 	</head>
 	<body>
-    <CustomCursor />
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-blue-700 focus:text-white">{t('nav.skip_to_content')}</a>
     <Navbar />
 		<slot />
     <Footer />
@@ -62,3 +79,22 @@ const lang = getLangFromUrl(Astro.url);
     </script>
 	</body>
 </html>
+
+<style is:global>
+  /* Visible keyboard focus everywhere; many Flowbite classes reset the outline with focus:outline-none */
+  :where(a, button, summary, input, [tabindex]):focus-visible {
+    outline: 2px solid #3b82f6 !important;
+    outline-offset: 2px;
+  }
+
+  /* Keep anchored sections clear of the fixed navbar */
+  section[id] {
+    scroll-margin-top: 3rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+  }
+</style>

@@ -8,7 +8,7 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang as keyof typeof languages)
 ---
 
-<button type="button" data-dropdown-toggle="language-dropdown-menu" class="transition-all duration-300 inline-flex items-center font-medium justify-center px-4 py-2 text-sm text-gray-900 dark:text-white rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-white">
+<button type="button" data-dropdown-toggle="language-dropdown-menu" aria-haspopup="true" aria-label={`${t('nav.change_language')}: ${lang === 'en' ? 'English' : 'Español'}`} class="transition-all duration-300 inline-flex items-center font-medium justify-center px-4 py-2 text-sm text-gray-900 dark:text-white rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 dark:hover:text-white">
   {lang === 'en' ? <EnFlag /> : <EsFlag />}
   {lang === 'en' ? 'English (EN)' : 'Español (ES)'}
 </button>
@@ -35,10 +35,13 @@ const t = useTranslations(lang as keyof typeof languages)
 </div>
 
 <script>
-  // Remember the explicit choice so the root page stops using the browser language
   document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((link) => {
     link.addEventListener('click', () => {
+      // Remember the explicit choice so the root page stops using the browser language
       try { localStorage.setItem('lang', link.dataset.lang ?? 'en'); } catch {}
+      // Land on the section being read (highlighted by the navbar) in the other language
+      const active = document.querySelector<HTMLAnchorElement>('[data-nav-link][aria-current="true"]');
+      link.hash = active?.hash ?? '';
     });
   });
 </script>

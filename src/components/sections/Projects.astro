@@ -2,7 +2,6 @@
 import type { languages } from '../../i18n/ui';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import ProjectsCard from './ProjectsCard.astro';
-import ViewCvButton from '../ViewCvButton.astro';
 import PokeStrategyItem1 from '../../assets/projects/pokestrategy/poke_1.webp';
 import PokeStrategyItem2 from '../../assets/projects/pokestrategy/poke_2.webp';
 import PokeStrategyItem3 from '../../assets/projects/pokestrategy/poke_3.webp';
@@ -18,44 +17,45 @@ const projects = [
   {
     title: 'PokeStrategy',
     description: t('projects.pokestrategy.description'),
+    id: 'pokestrategy',
     link: 'https://pokemonstrategy.netlify.app/',
+    linkLabel: t('projects.live_demo'),
     codeLink: 'https://github.com/Diegovalen47/pokemon-strategy',
     time: t('projects.pokestrategy.time'),
     technologies: ['Vue.js', 'TypeScript','TailwindCSS', 'SQLite', 'Netlify', 'drizzle-orm', 'Tanstack Query', 'Clean Architecture', 'Design Patterns', 'Pinia'],
     images: [
-      { src: PokeStrategyItem1.src, alt: 'PokeStrategyItem1' },
-      { src: PokeStrategyItem2.src, alt: 'PokeStrategyItem2' },
-      { src: PokeStrategyItem3.src, alt: 'PokeStrategyItem3' },
-      { src: PokeStrategyItem4.src, alt: 'PokeStrategyItem4' },
+      { src: PokeStrategyItem1.src, alt: t('projects.pokestrategy.alt_1') },
+      { src: PokeStrategyItem2.src, alt: t('projects.pokestrategy.alt_2') },
+      { src: PokeStrategyItem3.src, alt: t('projects.pokestrategy.alt_3') },
+      { src: PokeStrategyItem4.src, alt: t('projects.pokestrategy.alt_4') },
     ],
   },
   {
     title: 'EstuResidencia',
     description: t('projects.esturesidencia.description'),
+    id: 'esturesidencia',
     link: 'https://drive.google.com/file/d/1fkq3XdeE3V7dPMRkug4VwtYfPdS1IlPh/view?usp=sharing',
+    linkLabel: t('projects.watch_demo'),
     codeLink: 'https://github.com/orgs/EstuResidencia/repositories',
     time: t('projects.esturesidencia.time'),
     technologies: ['Vue.js', 'Flutter', 'AWS', 'Figma', 'Clean Architecture', 'Design Patterns', 'Django', 'PostgreSQL'],
     images: [
-      { src: EstuResidencia1.src, alt: 'EstuResidenciaLogin' },
-      { src: EstuResidencia2.src, alt: 'EstuResidenciaMenu' },
-      { src: EstuResidencia3.src, alt: 'EstuResidenciaDetalles' },
+      { src: EstuResidencia1.src, alt: t('projects.esturesidencia.alt_1') },
+      { src: EstuResidencia2.src, alt: t('projects.esturesidencia.alt_2') },
+      { src: EstuResidencia3.src, alt: t('projects.esturesidencia.alt_3') },
     ]
   }
 ]
 ---
 
-<section id="projects" class="bg-gray-100 dark:bg-gray-800 w-full py-14">
+<section id="projects" class="bg-white dark:bg-gray-900 w-full py-14">
   <h2 class="text-2xl font-extrabold tracking-tight leading-none text-gray-900 md:text-5xl lg:text-4xl dark:text-white mx-auto max-w-screen-xl py-8 px-4">{t('nav.projects')}</h2>
-  <div class="bg-gray-100 dark:bg-gray-800 py-8 px-4 mx-auto max-w-screen-xl">
+  <div class="bg-white dark:bg-gray-900 py-8 px-4 mx-auto max-w-screen-xl">
     <ul class="space-y-8 md:grid md:grid-cols-1 md:gap-8 md:space-y-0">
       {projects.map((project) => (
         <ProjectsCard {...project} />
       ))}
     </ul>
-  </div>
-  <div class="flex justify-center px-4 pt-6">
-    <ViewCvButton />
   </div>
 </section>
 

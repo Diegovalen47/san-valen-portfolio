@@ -6,7 +6,6 @@ import Linkedin from '../icons/Linkedin.astro';
 import type { languages } from '../../i18n/ui';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import SanValenMemoji from '../../assets/san_valen_memoji.webp';
-import SanValenMemojiMirror from '../../assets/san_valen_memoji_mirror.webp';
 import SetupImg from '../../assets/setup-dark.webp';
 import { CAREER_START, yearsSince } from '../../utils/duration';
 import ViewCvButton from '../ViewCvButton.astro';
@@ -51,15 +50,15 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
         <span>{profile.location}</span>
       </div>
       <div class="flex flex-row md:items-start items-center md:justify-start justify-center gap-6 text-gray-500 dark:text-gray-400 text-right fade-in-element animation-delay-1">
-        <a href={profile.links.github} target="_blank" class="social-link text-black dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm p-1.5 text-center inline-flex items-center gap-1 dark:border-blue-500 dark:focus:ring-blue-800 hover:bg-gray-100 dark:hover:bg-gray-700">
+        <a href={profile.links.github} target="_blank" rel="noopener noreferrer" class="social-link text-black dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm p-1.5 text-center inline-flex items-center gap-1 dark:border-blue-500 dark:focus:ring-blue-800 hover:bg-gray-100 dark:hover:bg-gray-700">
           <Github currentColor="gray" />
           <span class="social-name hidden group-hover:inline-block transition-all duration-300">GitHub</span>
-          <span class="sr-only">Link to my GitHub</span>
+          <span class="sr-only">{t('social.github')}</span>
         </a>
-        <a href={profile.links.linkedin} target="_blank" class="social-link text-black dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm p-1.5 text-center inline-flex items-center gap-1 dark:border-blue-500 dark:focus:ring-blue-800 hover:bg-gray-100 dark:hover:bg-gray-700">
+        <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" class="social-link text-black dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm p-1.5 text-center inline-flex items-center gap-1 dark:border-blue-500 dark:focus:ring-blue-800 hover:bg-gray-100 dark:hover:bg-gray-700">
           <Linkedin currentColor="gray" />
           <span class="social-name hidden group-hover:inline-block transition-all duration-300">LinkedIn</span>
-          <span class="sr-only">Link to my LinkedIn</span>
+          <span class="sr-only">{t('social.linkedin')}</span>
         </a>
       </div>
     </div>
@@ -77,11 +76,6 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
   .hero-section {
     min-height: min(100vh, 870px);
     position: relative;
-  }
-
-  .blurred-div {
-    backdrop-filter: blur(10px);
-    background-color: rgba(255, 255, 255, 0.7);
   }
 
   .typewriter {
@@ -138,27 +132,11 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
   }
 
   .animation-delay-1 {
-    animation-delay: 2s;
+    animation-delay: 0.5s;
   }
 
   .animation-delay-2 {
-    animation-delay: 2.5s;
-  }
-
-  .animation-delay-3 {
-    animation-delay: 3s;
-  }
-
-  .animation-delay-4 {
-    animation-delay: 3.5s;
-  }
-
-  .animation-delay-5 {
-    animation-delay: 4s;
-  }
-
-  .animation-delay-6 {
-    animation-delay: 4.5s;
+    animation-delay: 0.5s;
   }
 
   @keyframes fade-in {
@@ -169,6 +147,26 @@ const [experienceBefore, experienceAfter] = t('hero.experience').split('{years}'
     to {
       opacity: 1;
       transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .typewriter {
+      animation: none;
+      border-right: none;
+    }
+
+    .fade-in-element {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+
+    .animate-bounce,
+    .social-link,
+    .social-name {
+      animation: none;
+      transition: none;
     }
   }
 </style>

@@ -87,4 +87,7 @@ export function refreshDynamicDates(root: ParentNode = document) {
     if (!start) return;
     element.textContent = String(yearsSince(start));
   });
+  root.querySelectorAll<HTMLElement>('[data-current-year]').forEach((element) => {
+    element.textContent = String(new Date().getFullYear());
+  });
 }

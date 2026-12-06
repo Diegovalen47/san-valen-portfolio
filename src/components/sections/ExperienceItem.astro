@@ -5,11 +5,14 @@ import ExperienceHighlights from "./ExperienceHighlights.astro";
 import ExperienceDuration from "./ExperienceDuration.astro";
 import { companyRange, type Experience } from "../../data/experiences";
 
-interface Props extends Experience {}
+interface Props extends Experience {
+  /** Hide all but the first bullet point of each position behind a "Show more" toggle. */
+  collapsed?: boolean;
+}
 
 const lang = getLangFromUrl(Astro.url) as 'en' | 'es';
 
-const experience = Astro.props;
+const { collapsed = false, ...experience } = Astro.props;
 const { link, logo, company, description, positions } = experience;
 const hasPromotions = positions.length > 1;
 const [single] = positions;
@@ -19,23 +22,18 @@ const title = hasPromotions ? company : `${single.role[lang]} - ${company}`;
 
 <li class="group/company relative ps-10 pb-10">
   <span aria-hidden="true" class="absolute top-0 bottom-0 start-0 w-px -translate-x-1/2 bg-gray-200 dark:bg-gray-700 group-last/company:hidden"></span>
-  <span class="absolute flex items-center justify-center w-8 h-8 bg-blue-100 rounded-full -start-4 ring-8 ring-gray-100 dark:ring-gray-800 dark:bg-blue-900">
-      <svg class="w-2.5 h-2.5 text-blue-800 dark:text-blue-300" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
-          <path d="M20 4a2 2 0 0 0-2-2h-2V1a1 1 0 0 0-2 0v1h-3V1a1 1 0 0 0-2 0v1H6V1a1 1 0 0 0-2 0v1H2a2 2 0 0 0-2 2v2h20V4ZM0 18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8H0v10Zm5-8h10a1 1 0 0 1 0 2H5a1 1 0 0 1 0-2Z"/>
-      </svg>
+  <span class="absolute flex items-center justify-center w-8 h-8 overflow-hidden bg-white rounded-full -start-4 ring-8 ring-gray-100 dark:ring-gray-800">
+    <img src={logo.src} alt="" width="32" height="32" class="w-6 h-6 object-contain" loading="lazy" />
   </span>
   {link ? (
-    <a href={link} target="_blank" class="mb-1 text-2xl font-semibold text-gray-900 dark:text-white flex flex-row gap-2 items-center">
-      {logo && <img src={logo.src} alt="" width="28" height="28" class="w-7 h-7 rounded-md object-contain" loading="lazy" />}
+    <a href={link} target="_blank" rel="noopener noreferrer" class="mb-1 text-2xl font-semibold text-gray-900 dark:text-white flex flex-row gap-2 items-center w-fit rounded-lg hover:text-blue-700 dark:hover:text-blue-400 transition-colors">
       <h3 set:html={title}></h3>
       <div class="text-black dark:text-white focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-full text-sm p-1.5 px-1 text-center inline-flex items-center gap-1 dark:border-blue-500 dark:focus:ring-blue-800 hover:bg-gray-300 dark:hover:bg-gray-700">
         <LinkIcon />
-        <span class="sr-only">Link to {title}</span>
       </div>
     </a>
   ) : (
     <h3 class="mb-1 text-2xl font-semibold text-gray-900 dark:text-white flex flex-row gap-2 items-center">
-      {logo && <img src={logo.src} alt="" width="28" height="28" class="w-7 h-7 rounded-md object-contain" loading="lazy" />}
       {title}
     </h3>
   )}
@@ -55,11 +53,11 @@ const title = hasPromotions ? company : `${single.role[lang]} - ${company}`;
           <time class="block mt-1 mb-3 text-sm font-normal leading-none text-gray-500 dark:text-gray-400 italic">
             {position.time[lang]} (<ExperienceDuration startDate={position.startDate} endDate={position.endDate} />)
           </time>
-          <ExperienceHighlights bulletPoints={position.bulletPoints} technologies={position.technologies} />
+          <ExperienceHighlights bulletPoints={position.bulletPoints} technologies={position.technologies} collapsed={collapsed} />
         </li>
       ))}
     </ol>
   ) : (
-    <ExperienceHighlights bulletPoints={single.bulletPoints} technologies={single.technologies} />
+    <ExperienceHighlights bulletPoints={single.bulletPoints} technologies={single.technologies} collapsed={collapsed} />
   )}
 </li>
